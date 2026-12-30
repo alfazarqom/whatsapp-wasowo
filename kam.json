@@ -378,7 +378,17 @@
           "label": "Tutup",
           "action": "closeRefundConfirmation"
         }
-      ]
+      ],
+      "image": {
+        "source": "data.konfirmasi.imgurl",
+        "alt": "Bukti konfirmasi refund",
+        "fit": "contain"
+      },
+      "amount": {
+        "source": "data.konfirmasi.amount",
+        "currency": "MYR",
+        "format": "RM {amount:,.2f}"
+      }
     }
   },
   "data": {
