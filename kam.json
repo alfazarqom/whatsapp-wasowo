@@ -1,12 +1,11 @@
-
 {
   "app": {
     "name": "Refund Transaction",
     "version": "1.0.0",
     "type": "static-html",
     "language": "ms",
-    "title": "Refund Transaction - Demo",
-    "description": "Refund Transaction Demonstration"
+    "title": "Refund Transaction",
+    "description": "Refund Transaction Information"
   },
   "viewport": {
     "width": "device-width",
@@ -147,8 +146,8 @@
         "animation": "spin",
         "duration": "1s"
       },
-      "title": "LOADING DEMONSTRATION",
-      "subtitle": "Preparing sample transaction summary..."
+      "title": "LOADING",
+      "subtitle": "Preparing transaction summary..."
     },
     "Header": {
       "id": "header",
@@ -176,13 +175,13 @@
       "background": "#FFFFFF",
       "button": {
         "id": "openConfirm",
-        "label": "Semak pengesahan (demo)",
+        "label": "Semak pengesahan",
         "action": "openRefundForm"
       }
     },
     "Footer": {
       "title": "REFUND TRANSACTION INFORMATION",
-      "subtitle": "FICTIONAL DEMONSTRATION DOCUMENT"
+      "subtitle": "REFUND TRANSACTION SUMMARY"
     }
   },
   "RefundPage": {
@@ -202,7 +201,7 @@
         },
         "rows": [
           {
-            "label": "Approved Amount (Sample)",
+            "label": "Refund Amount",
             "value": "RM35,000.00"
           },
           {
@@ -232,7 +231,7 @@
             "value": "Pending Confirmation"
           },
           {
-            "label": "Baki Semasa (Sample)",
+            "label": "Baki Semasa",
             "value": "RM33,200.00"
           },
           {
@@ -248,12 +247,12 @@
       {
         "id": "transactionStatus",
         "type": "status",
-        "value": "DEMONSTRATION – PENDING VERIFICATION"
+        "value": "PENDING VERIFICATION"
       },
       {
         "id": "description",
         "type": "paragraph",
-        "value": "Ringkasan ini memaparkan contoh perbandingan antara jumlah refund RM35,000.00 dengan baki contoh RM33,200.00."
+        "value": "Ringkasan ini memaparkan perbandingan antara jumlah refund RM35,000.00 dengan baki semasa RM33,200.00."
       },
       {
         "id": "verificationSummary",
@@ -265,7 +264,7 @@
             "value": "RM35,000.00"
           },
           {
-            "label": "Baki Contoh",
+            "label": "Baki Semasa",
             "value": "RM33,200.00"
           },
           {
@@ -285,15 +284,15 @@
     ],
     "notice": {
       "title": "NOTA",
-      "message": "Dokumen ini merupakan contoh demonstrasi sahaja. Bukan dokumen rasmi, bukti kelulusan refund atau pengesahan pembayaran Maybank Malaysia."
+      "message": "Jangan buat sebarang pemindahan wang untuk menerima refund."
     }
   },
   "BottomSheets": {
     "RefundForm": {
       "id": "confirmSheet",
       "title": "Konfirmasi tujuan refund",
-      "description": "Maklumat tujuan refund demo. Nilai disimpan hanya dalam storan pelayar ini.",
-      "note": "DEMO SAHAJA — tiada transaksi, pindahan atau pengesahan bank dibuat.",
+      "description": "Masukkan maklumat akaun untuk tujuan refund. Maklumat disimpan pada peranti ini.",
+      "note": "Pastikan maklumat akaun yang dimasukkan adalah tepat.",
       "position": "bottom",
       "maxWidth": "500px",
       "borderRadius": "20px 20px 0 0",
@@ -348,7 +347,7 @@
         },
         {
           "id": "confirmRefund",
-          "label": "Konfirmasi tujuan refund (demo)",
+          "label": "Konfirmasi tujuan refund",
           "action": "showRefundConfirmation",
           "visibleAfter": "saved"
         },
@@ -362,7 +361,7 @@
       "messages": {
         "id": "saveMessage",
         "role": "status",
-        "success": "Maklumat tujuan refund demo disimpan pada peranti ini.",
+        "success": "Maklumat tujuan refund berjaya disimpan pada peranti ini.",
         "error": "Maklumat tidak dapat disimpan dalam storan pelayar."
       }
     }
@@ -371,8 +370,8 @@
     "RefundConfirmation": {
       "id": "refundConfirmation",
       "title": "Konfirmasi tujuan refund",
-      "description": "DEMO SAHAJA — tiada QR pembayaran dan tiada jumlah yang perlu dibayar.",
-      "warning": "Jangan buat pindahan wang untuk menerima refund. Tiada transaksi atau pengesahan bank sebenar dibuat.",
+      "description": "Sila semak maklumat tujuan refund yang telah disimpan.",
+      "warning": "Jangan buat pindahan wang untuk menerima refund.",
       "buttons": [
         {
           "id": "closeConfirmation",
@@ -429,7 +428,7 @@
       "source": "BottomSheets.RefundForm.fields",
       "target": "localStorage",
       "key": "refundDestination",
-      "successMessage": "Maklumat tujuan refund demo disimpan pada peranti ini.",
+      "successMessage": "Maklumat tujuan refund berjaya disimpan pada peranti ini.",
       "showConfirmButton": true
     },
     "showRefundConfirmation": {
@@ -500,15 +499,5 @@
       "iteration": "infinite",
       "timing": "linear"
     }
-  },
-  "disclaimer": {
-    "type": "fictional-demonstration",
-    "visible": true,
-    "footer": "FICTIONAL DEMONSTRATION DOCUMENT",
-    "message": "Dokumen ini merupakan demonstrasi sahaja dan bukan dokumen rasmi atau bukti transaksi.",
-    "warning": "Jangan buat sebarang pemindahan wang untuk menerima refund.",
-    "realTransaction": false,
-    "bankVerification": false,
-    "paymentProcessing": false
   }
 }
