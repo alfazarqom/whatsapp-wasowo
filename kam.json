@@ -1,0 +1,514 @@
+
+{
+  "app": {
+    "name": "Refund Transaction",
+    "version": "1.0.0",
+    "type": "static-html",
+    "language": "ms",
+    "title": "Refund Transaction - Demo",
+    "description": "Refund Transaction Demonstration"
+  },
+  "viewport": {
+    "width": "device-width",
+    "initialScale": 1,
+    "userScalable": true
+  },
+  "designSystem": {
+    "name": "Maybank Mobile UI Kit",
+    "style": "mobile-banking-inspired",
+    "theme": "light",
+    "fontFamily": "Arial, sans-serif",
+    "colors": {
+      "primary": "#FFC600",
+      "primaryDark": "#E5B000",
+      "background": "#F5F6F8",
+      "surface": "#FFFFFF",
+      "textPrimary": "#171717",
+      "textSecondary": "#707070",
+      "border": "#E7E8EA",
+      "success": "#16834A",
+      "warning": "#D49A00",
+      "danger": "#D93636",
+      "buttonPrimary": "#FFC600",
+      "buttonText": "#171717",
+      "overlay": "rgba(0,0,0,0.45)"
+    },
+    "typography": {
+      "fontFamily": "Arial, sans-serif",
+      "headingWeight": 700,
+      "bodyWeight": 400,
+      "labelWeight": 600,
+      "headingSize": "22px",
+      "sectionTitleSize": "17px",
+      "bodySize": "14px",
+      "captionSize": "12px"
+    },
+    "layout": {
+      "mobileFirst": true,
+      "maxWidth": "500px",
+      "width": "100%",
+      "height": "100%",
+      "boxSizing": "border-box",
+      "display": "flex",
+      "flexDirection": "column",
+      "overflow": "hidden",
+      "mainContent": {
+        "flex": 1,
+        "minHeight": 0,
+        "overflowY": "auto"
+      },
+      "desktopBorderRadius": "16px"
+    },
+    "components": {
+      "card": {
+        "background": "#FFFFFF",
+        "border": "1px solid #E7E8EA",
+        "borderRadius": "16px",
+        "padding": "18px",
+        "shadow": "0 2px 10px rgba(0,0,0,0.04)"
+      },
+      "button": {
+        "height": "48px",
+        "borderRadius": "12px",
+        "fontWeight": 700,
+        "primaryBackground": "#FFC600",
+        "primaryText": "#171717"
+      },
+      "input": {
+        "height": "48px",
+        "borderRadius": "10px",
+        "border": "1px solid #E7E8EA",
+        "background": "#FFFFFF",
+        "focusBorder": "#FFC600"
+      },
+      "bottomSheet": {
+        "borderRadius": "20px 20px 0 0",
+        "background": "#FFFFFF",
+        "maxWidth": "500px"
+      },
+      "status": {
+        "warningBackground": "#FFF8DF",
+        "warningText": "#9A6B00",
+        "successBackground": "#EAF7EF",
+        "successText": "#16834A"
+      }
+    },
+    "spacing": {
+      "header": "22px 20px",
+      "content": "20px",
+      "sectionGap": "16px",
+      "cardGap": "14px",
+      "bottomAction": "14px 20px",
+      "sheet": "22px 20px"
+    }
+  },
+  "design": {
+    "theme": "light",
+    "fontFamily": "Arial, sans-serif",
+    "colors": {
+      "primary": "#FFC600",
+      "background": "#F5F6F8",
+      "surface": "#FFFFFF",
+      "text": "#171717",
+      "secondaryText": "#707070",
+      "border": "#E7E8EA",
+      "button": "#FFC600",
+      "buttonText": "#171717",
+      "warningBackground": "#FFF8DF",
+      "warningText": "#9A6B00"
+    },
+    "layout": {
+      "mobileFirst": true,
+      "maxWidth": "500px",
+      "containerWidth": "100%",
+      "containerMinHeight": "100%",
+      "boxSizing": "border-box",
+      "desktopBorderRadius": "16px",
+      "overflow": "hidden"
+    },
+    "spacing": {
+      "header": "22px 20px",
+      "content": "20px",
+      "bottomAction": "14px 20px",
+      "sheet": "22px 20px"
+    }
+  },
+  "AppShell": {
+    "Loading": {
+      "id": "loading",
+      "visibleOnStart": true,
+      "position": "fixed",
+      "background": "#FFC600",
+      "duration": 2500,
+      "loader": {
+        "type": "spinner",
+        "size": 48,
+        "borderWidth": 5,
+        "animation": "spin",
+        "duration": "1s"
+      },
+      "title": "LOADING DEMONSTRATION",
+      "subtitle": "Preparing sample transaction summary..."
+    },
+    "Header": {
+      "id": "header",
+      "title": "REFUND TRANSACTION",
+      "subtitle": "BALANCE INFORMATION SUMMARY",
+      "background": "#FFC600",
+      "textColor": "#171717",
+      "alignment": "left"
+    },
+    "MainContent": {
+      "id": "mainContent",
+      "visibleAfterLoading": true,
+      "flex": 1,
+      "minHeight": 0,
+      "overflowY": "auto",
+      "pages": [
+        "RefundPage"
+      ]
+    },
+    "BottomAction": {
+      "id": "bottomAction",
+      "position": "sticky",
+      "bottom": 0,
+      "zIndex": 3,
+      "background": "#FFFFFF",
+      "button": {
+        "id": "openConfirm",
+        "label": "Semak pengesahan (demo)",
+        "action": "openRefundForm"
+      }
+    },
+    "Footer": {
+      "title": "REFUND TRANSACTION INFORMATION",
+      "subtitle": "FICTIONAL DEMONSTRATION DOCUMENT"
+    }
+  },
+  "RefundPage": {
+    "id": "refundPage",
+    "demoStatus": {
+      "label": "STATUS – NOT VERIFIED",
+      "type": "warning"
+    },
+    "sections": [
+      {
+        "id": "refundInformation",
+        "title": "Refund Information",
+        "amount": {
+          "value": 35000,
+          "currency": "MYR",
+          "formatted": "RM35,000.00"
+        },
+        "rows": [
+          {
+            "label": "Approved Amount (Sample)",
+            "value": "RM35,000.00"
+          },
+          {
+            "label": "Currency",
+            "value": "MYR"
+          },
+          {
+            "label": "Transaction Type",
+            "value": "Refund"
+          }
+        ]
+      },
+      {
+        "id": "transactionInformation",
+        "title": "Maklumat Transaksi",
+        "rows": [
+          {
+            "label": "Bank Account Name",
+            "value": "Mohd Hassan bin sulaiman"
+          },
+          {
+            "label": "Bank",
+            "value": "Maybank Malaysia"
+          },
+          {
+            "label": "Transaction Reference",
+            "value": "Pending Confirmation"
+          },
+          {
+            "label": "Baki Semasa (Sample)",
+            "value": "RM33,200.00"
+          },
+          {
+            "label": "Perbezaan Baki",
+            "value": "RM1,800.00"
+          },
+          {
+            "label": "Pengesahan Sebelum",
+            "value": "01/01/2027"
+          }
+        ]
+      },
+      {
+        "id": "transactionStatus",
+        "type": "status",
+        "value": "DEMONSTRATION – PENDING VERIFICATION"
+      },
+      {
+        "id": "description",
+        "type": "paragraph",
+        "value": "Ringkasan ini memaparkan contoh perbandingan antara jumlah refund RM35,000.00 dengan baki contoh RM33,200.00."
+      },
+      {
+        "id": "verificationSummary",
+        "title": "Ringkasan Pengesahan",
+        "type": "balance-box",
+        "rows": [
+          {
+            "label": "Jumlah Rujukan",
+            "value": "RM35,000.00"
+          },
+          {
+            "label": "Baki Contoh",
+            "value": "RM33,200.00"
+          },
+          {
+            "label": "Perbezaan",
+            "value": "RM1,800.00"
+          },
+          {
+            "label": "Tarikh Rujukan",
+            "value": "01/01/2027"
+          },
+          {
+            "label": "Status",
+            "value": "Not Verified"
+          }
+        ]
+      }
+    ],
+    "notice": {
+      "title": "NOTA",
+      "message": "Dokumen ini merupakan contoh demonstrasi sahaja. Bukan dokumen rasmi, bukti kelulusan refund atau pengesahan pembayaran Maybank Malaysia."
+    }
+  },
+  "BottomSheets": {
+    "RefundForm": {
+      "id": "confirmSheet",
+      "title": "Konfirmasi tujuan refund",
+      "description": "Maklumat tujuan refund demo. Nilai disimpan hanya dalam storan pelayar ini.",
+      "note": "DEMO SAHAJA — tiada transaksi, pindahan atau pengesahan bank dibuat.",
+      "position": "bottom",
+      "maxWidth": "500px",
+      "borderRadius": "20px 20px 0 0",
+      "fields": [
+        {
+          "name": "currency",
+          "id": "refundCurrency",
+          "label": "Mata wang",
+          "type": "text",
+          "defaultValue": "MYR",
+          "autocomplete": "off"
+        },
+        {
+          "name": "bank_name",
+          "id": "refundBank",
+          "label": "Nama bank",
+          "type": "text",
+          "defaultValue": "",
+          "autocomplete": "off"
+        },
+        {
+          "name": "account_holder",
+          "id": "refundHolder",
+          "label": "Nama pemegang akaun",
+          "type": "text",
+          "defaultValue": "",
+          "autocomplete": "off"
+        },
+        {
+          "name": "account_number",
+          "id": "refundAccount",
+          "label": "Nombor akaun",
+          "type": "text",
+          "defaultValue": "",
+          "inputmode": "numeric",
+          "autocomplete": "off"
+        },
+        {
+          "name": "account_type",
+          "id": "refundType",
+          "label": "Jenis akaun",
+          "type": "text",
+          "defaultValue": "",
+          "autocomplete": "off"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "saveRefundDetails",
+          "label": "Simpan tujuan refund",
+          "action": "saveRefundDestination"
+        },
+        {
+          "id": "confirmRefund",
+          "label": "Konfirmasi tujuan refund (demo)",
+          "action": "showRefundConfirmation",
+          "visibleAfter": "saved"
+        },
+        {
+          "id": "closeSheet",
+          "label": "Tutup",
+          "action": "closeRefundForm",
+          "variant": "secondary"
+        }
+      ],
+      "messages": {
+        "id": "saveMessage",
+        "role": "status",
+        "success": "Maklumat tujuan refund demo disimpan pada peranti ini.",
+        "error": "Maklumat tidak dapat disimpan dalam storan pelayar."
+      }
+    }
+  },
+  "Modals": {
+    "RefundConfirmation": {
+      "id": "refundConfirmation",
+      "title": "Konfirmasi tujuan refund",
+      "description": "DEMO SAHAJA — tiada QR pembayaran dan tiada jumlah yang perlu dibayar.",
+      "warning": "Jangan buat pindahan wang untuk menerima refund. Tiada transaksi atau pengesahan bank sebenar dibuat.",
+      "buttons": [
+        {
+          "id": "closeConfirmation",
+          "label": "Tutup",
+          "action": "closeRefundConfirmation"
+        }
+      ]
+    }
+  },
+  "data": {
+    "refundDestination": {
+      "currency": "MYR",
+      "bank_name": "",
+      "account_holder": "",
+      "account_number": "",
+      "account_type": ""
+    },
+    "konfirmasi": {
+      "imgurl": "https://uploads.onecompiler.io/43yjyvk8s/1798461041237/File%20(17).jpg",
+      "amount": 2000
+    }
+  },
+  "storage": {
+    "type": "localStorage",
+    "keys": {
+      "refundDestination": {
+        "source": "data.refundDestination",
+        "persist": true,
+        "loadOnStart": true,
+        "saveOnSubmit": true
+      }
+    }
+  },
+  "interactions": {
+    "loading": {
+      "trigger": "window.load",
+      "duration": 2500,
+      "hide": "loading",
+      "show": "mainContent"
+    },
+    "openRefundForm": {
+      "trigger": "openConfirm.click",
+      "target": "BottomSheets.RefundForm",
+      "action": "open"
+    },
+    "loadRefundDetails": {
+      "trigger": "app.initialization",
+      "source": "localStorage.refundDestination",
+      "target": "BottomSheets.RefundForm.fields",
+      "showConfirmButtonIfSaved": true
+    },
+    "saveRefundDestination": {
+      "trigger": "saveRefundDetails.click",
+      "source": "BottomSheets.RefundForm.fields",
+      "target": "localStorage",
+      "key": "refundDestination",
+      "successMessage": "Maklumat tujuan refund demo disimpan pada peranti ini.",
+      "showConfirmButton": true
+    },
+    "showRefundConfirmation": {
+      "trigger": "confirmRefund.click",
+      "close": "BottomSheets.RefundForm",
+      "open": "Modals.RefundConfirmation"
+    },
+    "closeRefundForm": {
+      "trigger": "closeSheet.click",
+      "target": "BottomSheets.RefundForm",
+      "action": "close"
+    },
+    "closeRefundConfirmation": {
+      "trigger": "closeConfirmation.click",
+      "target": "Modals.RefundConfirmation",
+      "action": "close"
+    },
+    "overlayClick": {
+      "enabled": true,
+      "action": "closeActiveOverlay"
+    },
+    "escapeKey": {
+      "enabled": true,
+      "key": "Escape",
+      "action": "closeAllOverlays"
+    }
+  },
+  "accessibility": {
+    "dialogs": {
+      "role": "dialog",
+      "ariaModal": true,
+      "ariaHidden": true
+    },
+    "saveMessage": {
+      "role": "status",
+      "ariaLive": "polite"
+    },
+    "keyboard": {
+      "escapeToClose": true
+    },
+    "focus": {
+      "visibleOutline": true
+    }
+  },
+  "responsive": {
+    "breakpoints": [
+      {
+        "maxWidth": 500,
+        "contentPadding": "20px 18px 26px",
+        "headerPadding": "22px 18px",
+        "bottomActionPadding": "12px 18px",
+        "sheetPadding": "22px 18px"
+      },
+      {
+        "minWidth": 501,
+        "containerBorderRadius": "16px"
+      }
+    ],
+    "safeArea": {
+      "top": true,
+      "bottom": true
+    }
+  },
+  "animations": {
+    "loadingSpinner": {
+      "name": "spin",
+      "duration": "1s",
+      "iteration": "infinite",
+      "timing": "linear"
+    }
+  },
+  "disclaimer": {
+    "type": "fictional-demonstration",
+    "visible": true,
+    "footer": "FICTIONAL DEMONSTRATION DOCUMENT",
+    "message": "Dokumen ini merupakan demonstrasi sahaja dan bukan dokumen rasmi atau bukti transaksi.",
+    "warning": "Jangan buat sebarang pemindahan wang untuk menerima refund.",
+    "realTransaction": false,
+    "bankVerification": false,
+    "paymentProcessing": false
+  }
+}
